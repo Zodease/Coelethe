@@ -10,7 +10,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float deceleration = 60f;
 
     [Header("Jump")]
-    [SerializeField] private float jumpForce = 8f;
+    [SerializeField] private float jumpForce = 12f;
     [SerializeField] private float fallGravityMultiplier = 2f;
     [SerializeField] private float jumpCutMultiplier = 2f;
     [SerializeField] private float coyoteTime = 0.12f;
@@ -18,6 +18,7 @@ public class PlayerMovement : MonoBehaviour
 
     private Rigidbody2D rb;
     private SpriteRenderer spriteRenderer;
+    private Animator animator;
 
     private float moveInput;
     private float coyoteCounter;
@@ -29,13 +30,29 @@ public class PlayerMovement : MonoBehaviour
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
-        spriteRenderer = GetComponent<SpriteRenderer>();
+
+        Transform visual = transform.Find("Visual");
+
+        if (visual != null)
+        {
+            spriteRenderer = visual.GetComponent<SpriteRenderer>();
+            animator = visual.GetComponent<Animator>();
+        }
+
+        if (spriteRenderer == null)
+            Debug.LogError("PlayerMovement: Visual üzerinde SpriteRenderer bulunamadý!", this);
+
+        if (animator == null)
+            Debug.LogError("PlayerMovement: Visual üzerinde Animator bulunamadý!", this);
     }
 
     private void Update()
     {
         moveInput = Input.GetAxisRaw("Horizontal");
-        jumpHeld = Input.GetKey(KeyCode.Space);
+        if (animator != null)
+        {
+            animator.SetInteger("AnimState", Mathf.Abs(moveInput) > 0.01f ? 2 : 0);
+        }
 
         if (Input.GetKeyDown(KeyCode.Space))
         {
@@ -48,7 +65,7 @@ public class PlayerMovement : MonoBehaviour
 
         if (moveInput != 0 && spriteRenderer != null)
         {
-            spriteRenderer.flipX = moveInput < 0;
+            spriteRenderer.flipX = moveInput > 0;
         }
     }
 
