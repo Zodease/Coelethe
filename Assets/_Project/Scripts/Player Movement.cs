@@ -2,8 +2,6 @@ using UnityEngine;
 
 public class PlayerMovement : MonoBehaviour
 {
-
-
     [Header("Movement")]
     [SerializeField] private float moveSpeed = 5f;
     [SerializeField] private float acceleration = 50f;
@@ -40,39 +38,41 @@ public class PlayerMovement : MonoBehaviour
         }
 
         if (spriteRenderer == null)
-            Debug.LogError("PlayerMovement: Visual üzerinde SpriteRenderer bulunamadý!", this);
+            Debug.LogError("PlayerMovement: SpriteRenderer bulunamadý!", this);
 
         if (animator == null)
-            Debug.LogError("PlayerMovement: Visual üzerinde Animator bulunamadý!", this);
+            Debug.LogError("PlayerMovement: Animator bulunamadý!", this);
     }
 
     private void Update()
     {
         moveInput = Input.GetAxisRaw("Horizontal");
+        jumpHeld = Input.GetKey(KeyCode.Space);
+
         if (animator != null)
         {
-            animator.SetInteger("AnimState", Mathf.Abs(moveInput) > 0.01f ? 2 : 0);
+            animator.SetInteger(
+                "AnimState",
+                Mathf.Abs(moveInput) > 0.01f ? 2 : 0
+            );
+
+            animator.SetFloat("AirSpeed", rb.linearVelocity.y);
+            animator.SetBool("Grounded", isGrounded);
         }
 
         if (Input.GetKeyDown(KeyCode.Space))
-        {
             jumpBufferCounter = jumpBufferTime;
-        }
         else
-        {
             jumpBufferCounter -= Time.deltaTime;
-        }
 
         if (moveInput != 0 && spriteRenderer != null)
-        {
-            spriteRenderer.flipX = moveInput > 0;
-        }
+            spriteRenderer.flipX = moveInput < 0;
     }
 
     private void FixedUpdate()
     {
-        // Horizontal movement
         float targetSpeed = moveInput * moveSpeed;
+
         float rate = Mathf.Abs(targetSpeed) > 0.01f
             ? acceleration
             : deceleration;
@@ -88,15 +88,11 @@ public class PlayerMovement : MonoBehaviour
             rb.linearVelocity.y
         );
 
-        // Brief grace period after leaving a platform
         coyoteCounter -= Time.fixedDeltaTime;
 
         if (isGrounded)
-        {
             coyoteCounter = coyoteTime;
-        }
 
-        // Buffered jump
         if (jumpBufferCounter > 0f && coyoteCounter > 0f)
         {
             rb.linearVelocity = new Vector2(
@@ -109,26 +105,19 @@ public class PlayerMovement : MonoBehaviour
             isGrounded = false;
         }
 
-        // Stronger gravity while falling
         if (rb.linearVelocity.y < 0f)
-        {
             rb.gravityScale = 3f * fallGravityMultiplier;
-        }
         else
-        {
             rb.gravityScale = 3f;
-        }
 
-        // Releasing jump early shortens the jump
         if (!jumpHeld && rb.linearVelocity.y > 0f)
         {
             rb.linearVelocity = new Vector2(
                 rb.linearVelocity.x,
-                rb.linearVelocity.y * (1f - jumpCutMultiplier * Time.fixedDeltaTime)
+                rb.linearVelocity.y *
+                (1f - jumpCutMultiplier * Time.fixedDeltaTime)
             );
         }
-
-        isGrounded = false;
     }
 
     private void OnCollisionStay2D(Collision2D collision)
@@ -142,5 +131,12 @@ public class PlayerMovement : MonoBehaviour
             }
         }
     }
+
+    private void OnCollisionExit2D(Collision2D collision)
+    {
+        isGrounded = false;
+    }
 }
+
+
 

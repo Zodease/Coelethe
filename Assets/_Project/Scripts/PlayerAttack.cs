@@ -1,6 +1,6 @@
+
 using System.Collections;
 using UnityEngine;
-using System.Collections.Generic;
 
 public class PlayerAttack : MonoBehaviour
 {
@@ -12,13 +12,8 @@ public class PlayerAttack : MonoBehaviour
     }
 
     [Header("Attack Settings")]
-    [SerializeField] private float attackRange = 1.2f;
-    [SerializeField] private int attackDamage = 1;
     [SerializeField] private float attackCooldown = 0.8f;
-    [SerializeField] private bool hasHitThisAttack;
-
-    [Header("Target Detection")]
-    [SerializeField] private LayerMask enemyLayer;
+    [SerializeField] private SwordHitbox swordHitbox;
 
     private AttackState currentState = AttackState.Idle;
     private SpriteRenderer spriteRenderer;
@@ -36,6 +31,12 @@ public class PlayerAttack : MonoBehaviour
 
         if (spriteRenderer == null)
             Debug.LogError("PlayerAttack: Visual üzerinde SpriteRenderer bulunamadý!", this);
+
+        if (swordHitbox == null)
+            swordHitbox = GetComponentInChildren<SwordHitbox>();
+
+        if (swordHitbox == null)
+            Debug.LogError("PlayerAttack: SwordHitbox bulunamadý!", this);
     }
 
     private void Update()
@@ -44,112 +45,65 @@ public class PlayerAttack : MonoBehaviour
             return;
 
         if (Input.GetMouseButtonDown(0))
-        {
             StartCoroutine(AttackRoutine());
-        }
-    }
-
-    public void AnimationHit()
-    {
-        Debug.Log("PlayerAttack AnimationHit'e ulaþtý!");
-
-        if (currentState != AttackState.Attacking)
-        {
-            Debug.LogWarning("Saldýrý durumu Attacking deðil: " + currentState);
-            return;
-        }
-
-        if (hasHitThisAttack)
-        {
-            Debug.Log("Bu saldýrýda hasar zaten verildi.");
-            return;
-        }
-
-        hasHitThisAttack = true;
-        DealDamage();
     }
 
     private IEnumerator AttackRoutine()
     {
         currentState = AttackState.Attacking;
-        hasHitThisAttack = false;
 
         if (animator != null)
         {
             animator.SetTrigger("Attack");
 
-            // Animator'ýn Attack durumuna geçmesini bekle.
             yield return null;
 
             while (!animator.GetCurrentAnimatorStateInfo(0).IsName("Attack"))
-            {
                 yield return null;
-            }
 
-            // Attack animasyonunun bitmesini bekle.
             while (animator.GetCurrentAnimatorStateInfo(0).IsName("Attack")
                    && animator.GetCurrentAnimatorStateInfo(0).normalizedTime < 1f)
-            {
                 yield return null;
-            }
         }
         else
         {
             yield return new WaitForSeconds(attackCooldown);
         }
 
+        if (swordHitbox != null)
+            swordHitbox.EndAttack();
+
+        currentState = AttackState.Cooldown;
         yield return new WaitForSeconds(attackCooldown);
 
         currentState = AttackState.Idle;
     }
 
-    private void DealDamage()
+    public void AnimationHit()
     {
-        Debug.Log("DealDamage metoduna girildi!");
-        float direction = spriteRenderer != null && spriteRenderer.flipX
-            ? 1f
-            : -1f;
-
-        Vector2 attackPosition =
-            (Vector2)transform.position +
-            Vector2.right * direction * attackRange * 0.5f;
-
-        Collider2D[] hits = Physics2D.OverlapCircleAll(
-            attackPosition,
-            attackRange * 0.5f,
-            enemyLayer
-        );
-        Debug.Log("Saldýrý alanýnda bulunan collider sayýsý: " + hits.Length);
-
-        HashSet<EnemyHealth> damagedEnemies =
-            new HashSet<EnemyHealth>();
-
-        foreach (Collider2D hit in hits)
-        {
-            EnemyHealth enemy = hit.GetComponent<EnemyHealth>();
-            Debug.Log("Bulunan nesne: " + hit.name);
-            if (enemy != null && damagedEnemies.Add(enemy))
-            {
-                enemy.TakeDamage(attackDamage);
-            }
-        }
+        // Eski dairesel saldýrý sistemi artýk kullanýlmýyor.
     }
 
-    private void OnDrawGizmosSelected()
+
+
+
+    public void AnimationHitboxStart()
     {
-        SpriteRenderer sr = GetComponent<SpriteRenderer>();
+        if (currentState != AttackState.Attacking || swordHitbox == null)
+            return;
 
-        float direction = sr != null && sr.flipX ? 1f : -1f;
+        bool facingLeft = spriteRenderer == null || !spriteRenderer.flipX;
 
-        Vector2 attackPosition =
-            (Vector2)transform.position +
-            Vector2.right * direction * attackRange * 0.5f;
+        swordHitbox.SetFacingDirection(facingLeft);
+        swordHitbox.BeginAttack();
+    }
 
-        Gizmos.color = Color.red;
 
-        Gizmos.DrawWireSphere(
-            attackPosition,
-            attackRange * 0.5f
-        );
+
+
+    public void AnimationHitboxEnd()
+    {
+        if (swordHitbox != null)
+            swordHitbox.EndAttack();
     }
 }

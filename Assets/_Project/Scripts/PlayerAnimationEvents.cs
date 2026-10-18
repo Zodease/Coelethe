@@ -18,4 +18,17 @@ public class PlayerAnimationEvents : MonoBehaviour
         else
             Debug.LogError("PlayerAttack bulunamadý!");
     }
+
+    public void AnimationHitboxStart()
+    {
+        if (playerAttack != null)
+            playerAttack.AnimationHitboxStart();
+    }
+
+    public void AnimationHitboxEnd()
+    {
+        if (playerAttack != null)
+            playerAttack.AnimationHitboxEnd();
+    }
+
 }
