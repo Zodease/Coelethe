@@ -11,12 +11,10 @@ public class PlayerAnimationEvents : MonoBehaviour
 
     public void AnimationHit()
     {
-        Debug.Log("AnimationHit event çaðrýldý!");
-
         if (playerAttack != null)
             playerAttack.AnimationHit();
         else
-            Debug.LogError("PlayerAttack bulunamadý!");
+            Debug.LogError("PlayerAnimationEvents: PlayerAttack not found!", this);
     }
 
     public void AnimationHitboxStart()
@@ -30,5 +28,4 @@ public class PlayerAnimationEvents : MonoBehaviour
         if (playerAttack != null)
             playerAttack.AnimationHitboxEnd();
     }
-
 }

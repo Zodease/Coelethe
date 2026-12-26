@@ -286,7 +286,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -2.67, y: -1.83, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 3.3757, y: 3.5392, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 4457645845024811131}
@@ -363,7 +363,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 539fcca3bfa9e9b4bab82e826f59aed1, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemyHealt
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
   maxHealth: 3
   healthBarFill: {fileID: 5964329178004365149}
   hitFlashDuration: 0.1
@@ -415,7 +415,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: 0.0013110042, y: 0.007903185}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -425,7 +425,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 0.2535712, y: 0.16226384}
   m_EdgeRadius: 0
 --- !u!114 &6520054098026758162
 MonoBehaviour:

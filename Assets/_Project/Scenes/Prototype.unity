@@ -431,6 +431,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   gameOverPanel: {fileID: 1363638668}
+  pausePanel: {fileID: 0}
+  autoCreatePrototypeHUD: 1
 --- !u!4 &407275397
 Transform:
   m_ObjectHideFlags: 0
@@ -1021,6 +1023,7 @@ GameObject:
   - component: {fileID: 922539735}
   - component: {fileID: 922539741}
   - component: {fileID: 922539742}
+  - component: {fileID: 922539743}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -1051,7 +1054,7 @@ Rigidbody2D:
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 0
-  m_Interpolate: 0
+  m_Interpolate: 1
   m_SleepingMode: 1
   m_CollisionDetection: 1
   m_Constraints: 4
@@ -1085,13 +1088,26 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
   moveSpeed: 5
+  walkSpeed: 2.6
   acceleration: 50
   deceleration: 60
   jumpForce: 12
   fallGravityMultiplier: 2
   jumpCutMultiplier: 2
+  apexVelocityThreshold: 1.8
+  apexGravityMultiplier: 0.65
+  maxFallSpeed: 18
   coyoteTime: 0.12
   jumpBufferTime: 0.12
+  groundLayers:
+    serializedVersion: 2
+    m_Bits: 129
+  groundCheckDistance: 0.08
+  groundCheckWidthInset: 0.08
+  autoConfigureSmoothCollider: 1
+  targetCapsuleSize: {x: 0.48, y: 1.42}
+  targetCapsuleOffset: {x: 0, y: 0.71}
+  runDustInterval: 0.26
 --- !u!114 &922539740
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1105,7 +1121,36 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAttack
   attackCooldown: 0.4
+  finisherCooldown: 0.42
+  maxComboSteps: 3
+  comboResetWindow: 0.85
+  finisherBonusDamage: 1
+  finisherKnockbackMultiplier: 1.45
   swordHitbox: {fileID: 0}
+  attackVfxFrames:
+  - {fileID: 5796902410205809393, guid: a2b7bd5a2c339084093bc03541db1351, type: 3}
+  - {fileID: -7172408161412403862, guid: a2b7bd5a2c339084093bc03541db1351, type: 3}
+  - {fileID: -413643200040761179, guid: a2b7bd5a2c339084093bc03541db1351, type: 3}
+  - {fileID: -2244673364292201882, guid: a2b7bd5a2c339084093bc03541db1351, type: 3}
+  - {fileID: -6865079034647950020, guid: a2b7bd5a2c339084093bc03541db1351, type: 3}
+  - {fileID: 1186030223, guid: a2b7bd5a2c339084093bc03541db1351, type: 3}
+  attack2VfxFrames:
+  - {fileID: -7240760456951955363, guid: eb86a8a083ed2c6488bd2b517d1e65f4, type: 3}
+  - {fileID: 2519869899246863894, guid: eb86a8a083ed2c6488bd2b517d1e65f4, type: 3}
+  - {fileID: -6426726110637131525, guid: eb86a8a083ed2c6488bd2b517d1e65f4, type: 3}
+  - {fileID: 8295773087860260601, guid: eb86a8a083ed2c6488bd2b517d1e65f4, type: 3}
+  - {fileID: 9043778147949808895, guid: eb86a8a083ed2c6488bd2b517d1e65f4, type: 3}
+  - {fileID: -272840006, guid: eb86a8a083ed2c6488bd2b517d1e65f4, type: 3}
+  attack3VfxFrames:
+  - {fileID: -40768842658263672, guid: 209f609cc56dd1a44b378dc2a9a78418, type: 3}
+  - {fileID: -5742783275556797739, guid: 209f609cc56dd1a44b378dc2a9a78418, type: 3}
+  - {fileID: 8218081020899849446, guid: 209f609cc56dd1a44b378dc2a9a78418, type: 3}
+  - {fileID: 4933806264071470105, guid: 209f609cc56dd1a44b378dc2a9a78418, type: 3}
+  - {fileID: 2409653505612451497, guid: 209f609cc56dd1a44b378dc2a9a78418, type: 3}
+  - {fileID: -1083585028, guid: 209f609cc56dd1a44b378dc2a9a78418, type: 3}
+  attackVfxFps: 12
+  fallbackHitboxDuration: 0.14
+  stateEntryTimeout: 0.25
 --- !u!114 &922539741
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1120,10 +1165,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
   maxHealth: 5
   healthBarFill: {fileID: 280979499}
+  delayedHealthBarFill: {fileID: 0}
   hitFlashDuration: 0.1
+  knockbackForceX: 5.5
+  knockbackForceY: 4.5
+  hurtHitStopDuration: 0.045
+  hurtShakeDuration: 0.15
+  hurtShakeMagnitude: 0.18
   invulnerabilityDuration: 0.8
   blinkInterval: 0.1
   healthBarSmoothSpeed: 8
+  delayedBarWaitTime: 0.3
+  delayedBarCatchSpeed: 1.8
 --- !u!70 &922539742
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
@@ -1158,9 +1211,32 @@ CapsuleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.003668189, y: 0.7098345}
-  m_Size: {x: 0.34593368, y: 1.4640416}
+  m_Offset: {x: 0, y: 0.71}
+  m_Size: {x: 0.48, y: 1.42}
   m_Direction: 0
+--- !u!114 &922539743
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 922539734}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09353538880eb4a4b8728a98d139b913, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UmariaSkillController
+  orbSprite: {fileID: 21300000, guid: f6d47d9f11f89d3488030ed61f593ffb, type: 3}
+  cooldown: 1.5
+  projectileSpeed: 11.5
+  projectileDamage: 1
+  projectileKnockback: 4.2
+  projectileLifetime: 2.2
+  slowMultiplier: 0.45
+  slowDuration: 2.5
+  spawnOffset: {x: 0.56, y: 0.78}
+  castShakeDuration: 0.06
+  castShakeMagnitude: 0.055
 --- !u!1 &948206433
 GameObject:
   m_ObjectHideFlags: 0
@@ -1667,6 +1743,8 @@ MonoBehaviour:
   target: {fileID: 922539738}
   smoothSpeed: 5
   offset: {x: 0, y: 1, z: -10}
+  lookAheadDistance: 1
+  lookAheadSmooth: 4
 --- !u!1 &1276968799
 GameObject:
   m_ObjectHideFlags: 0
@@ -2267,7 +2345,7 @@ Transform:
   m_GameObject: {fileID: 1512143135}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.648, y: 0.426, z: 0}
+  m_LocalPosition: {x: 0.36, y: -0.04, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2286,6 +2364,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SwordHitbox
   damage: 1
+  baseKnockback: 5.5
+  autoFixLegacyBanditOffset: 1
+  correctedLocalPosition: {x: 0.36, y: -0.04}
+  correctedBoxSize: {x: 0.75, y: 0.72}
+  hitStopDuration: 0.04
+  finisherHitStopDuration: 0.065
+  screenShakeDuration: 0.09
+  screenShakeMagnitude: 0.11
 --- !u!61 &1512143138
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -2320,7 +2406,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.3631496, y: 0.45959353}
+  m_Offset: {x: 0, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -2330,7 +2416,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.8367662, y: 0.58427095}
+  m_Size: {x: 0.75, y: 0.72}
   m_EdgeRadius: 0
 --- !u!1 &1809968850
 GameObject:

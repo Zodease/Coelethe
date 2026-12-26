@@ -1,0 +1,50 @@
+GIMP Palette
+Name: Coelethe Master 36
+Columns: 5
+# Coelethe Production Pixel-Art Palette (36 Colors)
+# Compatible with Krita, Aseprite, and GIMP
+# 1. Outlines & Deep Shadow (Ink)
+ 12  11  16	Ink Void (#0C0B10)
+ 18  21  30	Night Slate (#12151E)
+ 29  26  38	Plum Outline (#1D1A26)
+ 44  40  57	Deep Shadow Plum (#2C2839)
+# 2. Umaria Foliage & Living Leaf
+ 35  53  43	Pine Shadow (#23352B)
+ 58  76  60	Deep Moss (#3A4C3C)
+ 86 115  71	Forest Leaf (#567347)
+125 154  90	Living Leaf (#7D9A5A)
+168 201 115	Sunlit Sprout (#A8C973)
+# 3. Nature Magic & Bio-Luminescence
+ 27  94  54	Deep Emerald (#1B5E36)
+ 56 179  88	Nature Emerald (#38B358)
+124 230 107	Bright Bio-Green (#7CE66B)
+220 249 194	Nature Core (#DCF9C2)
+# 4. Light-Blond Hair & White Blossoms
+138 117  98	Hair Shadow (#8A7562)
+184 158 130	Hair Midtone (#B89E82)
+217 200 173	Hair Light (#D9C8AD)
+239 232 216	Blossom Cream (#EFE8D8)
+255 255 255	Pure Blossom White (#FFFFFF)
+# 5. Skin & Warm Organic Bark
+ 56  38  35	Bark Deep (#382623)
+ 89  61  52	Bark Mid (#593D34)
+133  92  75	Bark Light (#855C4B)
+183 148 128	Skin Shadow (#B79480)
+228 184 162	Skin Light (#E4B8A2)
+# 6. Living-Tree Architecture & Stone
+ 59  66  72	Stone Shadow (#3B4248)
+ 86  96 100	Stone Mid (#566064)
+108 119 105	Mossy Sage Stone (#6C7769)
+154 165 154	Stone Highlight (#9AA59A)
+197 185 169	Warm Sandstone (#C5B9A9)
+# 7. Cozy Tree-Home Lantern Warmth
+122  72  43	Lantern Umber (#7A482B)
+196 125  62	Warm Amber (#C47D3E)
+240 192 109	Lantern Gold (#F0C06D)
+255 240 184	Lantern Core (#FFF0B8)
+# 8. Introspective Twilight & Mist
+ 46  43  69	Twilight Deep (#2E2B45)
+ 82  81 112	Dusk Indigo (#525170)
+132 101 160	Twilight Plum (#8465A0)
+159 183 201	Waterfall Mist (#9FB7C9)
+214 238 240	Waterfall Foam (#D6EEF0)
