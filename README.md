@@ -24,16 +24,16 @@ Coelethe explores themes of **inner self, internal conflict, and self-discovery*
 Coelethe connects character identity, combat feel, and environmental storytelling:
 
 - **Inner Conflict & Self-Discovery:** Enemies and environments are designed to mirror the characters' internal struggles rather than relying solely on dialogue.
-- **Four Playable Characters (Planned):** Each character is planned to have a unique combat style, animation set, and ability kit reflecting their personal theme.
-- **Umaria (Active Prototype):** Agile fighter focused on fast dual-dagger melee combos paired with ranged nature abilities.
-- **Atmospheric Biomes:** Mysterious, story-driven pixel-art regions—currently prototyping the **Living Forest** biome (`LivingForest_Sample.unity`).
+- **Four-Character Ensemble (No Single Fixed Protagonist):** An opening introspective questionnaire assigns the player the character with the **opposite personality**; the remaining three unlock across story stages, with character switching evolving from lore-driven swaps to **unpredictable mid-fight transitions**.
+- **Umaria (Active Playable Character):** Friendly, nature-bound character tied to biological life and organic energy—wielding a **wood-based weapon** (branch/staff-like form) for timed close-range combos alongside **nature magic abilities (healing & crowd control)** with green organic VFX. *(Dedicated shooter/ranged mechanics belong to a separate planned playable character.)*
+- **Atmospheric Worlds:** Hybrid handcrafted chapters and Metroidvania-style interconnected zones—currently prototyping the **Living Forest** biome (`LivingForest_Sample.unity`), where tree-like structures serve as homes.
 
 ---
 
 ## Implemented Systems & Gameplay Mechanics
 
 - **Responsive 2D Character Controller (`PlayerMovement.cs`):** Tuned side-scrolling platforming physics, jumping, and smooth Animator transitions (Idle, Run, Jump, Attack).
-- **Melee & Ranged Combat (`PlayerAttack.cs`, `SwordHitbox.cs`, `PlayerAnimationEvents.cs`, `UmariaSkillController.cs`, `UmariaNatureProjectile.cs`):** Animation-driven dual-dagger melee hit detection, ranged nature projectiles, and tactile **HitStop** impact feedback (`HitStop.cs`).
+- **Melee & Nature-Magic Combat (`PlayerAttack.cs`, `SwordHitbox.cs`, `PlayerAnimationEvents.cs`, `UmariaSkillController.cs`, `UmariaNatureProjectile.cs`):** Animation-driven timed melee combos with Umaria's wood-based weapon, nature-magic abilities (healing & crowd control), and tactile **HitStop** impact feedback (`HitStop.cs`).
 - **Enemy AI & Encounters (`EnemyAI.cs`, `EnemyHealth.cs`, `EnemyContactDamage.cs`, `EnemySpawner.cs`):** Patrol/aggro behaviors, health bars, damage pipelines, and contact damage handling.
 - **Atmosphere & Procedural VFX (`LivingForestAtmosphere.cs`, `NatureVfxFactory.cs`, `ParallaxLayer.cs`):** Multi-layer parallax backgrounds, ambient forest lighting/particles, and runtime-generated nature VFX.
 - **World Systems & HUD (`CheckpointShrine.cs`, `ChasmDeathZone.cs`, `CameraFollow.cs`, `CameraZoneTrigger.cs`, `CoeletheHUD.cs`, `GameManager.cs`):** Checkpoint shrines, zone-based camera framing, respawn logic, and a custom in-game HUD.
@@ -69,7 +69,7 @@ Assets/_Project/
 
 - **Engine:** Unity 6 (2D URP)
 - **Language:** C#
-- **Art & Animation:** Krita, Unity Animator, Sprite Sheets
+- **Art & Animation:** Krita, Aseprite, Unity Animator, Sprite Sheets
 - **Version Control:** Git & GitHub
 
 ---
